@@ -16,7 +16,7 @@ export class Mediator<ViewType = unknown>
 	 *
 	 * @protected
 	 */
-	#mediatorName:string;
+	readonly #mediatorName:string;
 
 	/**
 	 * The <code>Mediator</code>'s view component.
@@ -38,7 +38,7 @@ export class Mediator<ViewType = unknown>
 	{
 		super();
 
-		this.#mediatorName = (mediatorName != null) ? mediatorName : Mediator.NAME;
+		this.#mediatorName = mediatorName ?? Mediator.NAME;
 		this.#viewComponent = viewComponent;	
 	}
 
@@ -112,9 +112,9 @@ export class Mediator<ViewType = unknown>
 	 * @param notification
 	 * 		The notification instance to be handled.
 	 */ 
-	public async handleNotification( notification:INotification ): Promise<void>
+	public async handleNotification<ResultType = any>( notification:INotification ): Promise<ResultType>
 	{
-
+		return undefined;
 	}
 
 	/**
@@ -140,5 +140,5 @@ export class Mediator<ViewType = unknown>
 	 *
 	 * @constant
 	 */
-	public static NAME:string = 'Mediator';
+	public static readonly NAME:string = 'Mediator';
 }

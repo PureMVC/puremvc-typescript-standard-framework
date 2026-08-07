@@ -1,4 +1,5 @@
 import { IMediator, INotification, IObserver, IView } from "../interfaces";
+import { Mediator } from "../patterns";
 import { Observer } from "../patterns/observer/Observer"
 
 /**
@@ -27,14 +28,14 @@ export class View
 	 *
 	 * @protected
 	 */
-	#mediatorMap:Map<string, IMediator>;
+	readonly #mediatorMap:Map<string, IMediator>;
 
 	/**
 	 * Mapping of <code>Notification</code> names to <code>Observers</code> lists.
 	 *
 	 * @protected
 	 */
-	#observerMap:Map<string, IObserver[]>;
+	readonly #observerMap:Map<string, IObserver[]>;
 
 	/**
 	 * This <code>IView</code> implementation is a singleton, so you should not call the
@@ -47,7 +48,7 @@ export class View
 	constructor()
 	{
 		if (View.instance)
-			throw Error( View.SINGLETON_MSG );
+			throw new Error( View.SINGLETON_MSG );
 
 		View.instance = this;
 		this.#mediatorMap = new Map();
@@ -64,7 +65,7 @@ export class View
 	 */
 	protected initializeView():void
 	{
-
+		// Overridden in mediator.
 	}
 
 	/**
@@ -139,7 +140,7 @@ export class View
 	 * @param notification
 	 * 		The <code>INotification</code> to notify <code>IObserver</code>s of.
 	 */
-	public async notifyObservers(notification:INotification): Promise<void>
+	public async notifyObservers<ResultType = any>(notification:INotification): Promise<Map<string, ResultType>>
 	{
 		const notificationName:string = notification.getName();
 
@@ -148,10 +149,23 @@ export class View
 		if (!observers)
 			return;
 
+		const results = new Map();
+
 		for (const observer of observers)
 		{
-			await observer.notifyObserver(notification);
+			const result = await observer.notifyObserver<ResultType>(notification);
+
+			if (result)
+			{
+				if (observer instanceof Observer)
+				{
+					if ("getMediatorName" in observer.context)
+						results.set(observer.context.getMediatorName(), result);
+				}
+			}
 		}
+
+		return results;
 	}
 
 	/**
@@ -191,7 +205,6 @@ export class View
 			// Register Mediator as Observer for its list of Notification interests.
 			interests.forEach((interest) =>
 			{
-
 				this.registerObserver( interest, observer);
 			});
 		}
@@ -281,7 +294,7 @@ export class View
 	 * @constant
 	 * @protected
 	 */
-	private static SINGLETON_MSG:string = "View singleton already constructed!";
+	private static readonly SINGLETON_MSG:string = "View singleton already constructed!";
 
 	/**
 	 * Singleton instance local reference.

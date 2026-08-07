@@ -152,7 +152,7 @@ export interface IFacade
 	 * 		The <code>INotification</code> to have the <code>IView</code> notify
 	 *		<code>IObserver</code>s	of.
 	 */
-	notifyObservers( notification:INotification ): Promise<void>;
+	notifyObservers<ResultType = any>( notification:INotification ): Promise<Map<string, ResultType>>;
 
 	dispose(): Promise<void>;
 }

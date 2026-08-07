@@ -99,7 +99,7 @@ interface INotifier {
      * @param type
      * 		The type of the notification (optional).
      */
-    sendNotification(name: string, body?: any, type?: string): Promise<void>;
+    sendNotification<ResultType = any>(name: string, body?: any, type?: string): Promise<Map<string, ResultType>>;
 }
 
 /**
@@ -275,7 +275,7 @@ interface IMediator<ViewType = unknown> extends INotifier {
      * @param notification
      * 		The notification instance to be handled.
      */
-    handleNotification(notification: INotification): Promise<void>;
+    handleNotification<ResultType = any>(notification: INotification): Promise<ResultType>;
     /**
      * Called by the View when the Mediator is registered. This method has to be overridden
      * by the subclass to know when the instance is registered.
@@ -475,7 +475,7 @@ interface IFacade extends INotifier {
      * 		The <code>INotification</code> to have the <code>IView</code> notify
      *		<code>IObserver</code>s	of.
      */
-    notifyObservers(notification: INotification): Promise<void>;
+    notifyObservers<ResultType = any>(notification: INotification): Promise<Map<string, ResultType>>;
     dispose(): Promise<void>;
 }
 
@@ -586,7 +586,7 @@ interface IObserver {
      * 		The <code>INotification</code> to pass to the interested object's notification
      * 		method.
      */
-    notifyObserver(notification: INotification): Promise<void>;
+    notifyObserver<ResultType = any>(notification: INotification): Promise<ResultType>;
     /**
      * Compare an object to the notification context.
      *
@@ -652,7 +652,7 @@ interface IView {
      * @param notification
      * 		The <code>INotification</code> to notify <code>IObserver</code>s of.
      */
-    notifyObservers(notification: INotification): void;
+    notifyObservers<ResultType = any>(notification: INotification): Promise<Map<string, ResultType>>;
     /**
      * Register an <code>IMediator</code> instance with the <code>View</code>.
      *
@@ -823,7 +823,7 @@ declare class Controller implements IController {
      * @protected
      * @constant
      */
-    private static SINGLETON_MSG;
+    private static readonly SINGLETON_MSG;
     /**
      * <code>Controller</code> singleton Factory method.
      *
@@ -917,7 +917,7 @@ declare class Model implements IModel {
      * @constant
      * @protected
      */
-    private static SINGLETON_MSG;
+    private static readonly SINGLETON_MSG;
     /**
      * singleton instance local reference.
      *
@@ -1003,7 +1003,7 @@ declare class View implements IView {
      * @param notification
      * 		The <code>INotification</code> to notify <code>IObserver</code>s of.
      */
-    notifyObservers(notification: INotification): Promise<void>;
+    notifyObservers<ResultType = any>(notification: INotification): Promise<Map<string, ResultType>>;
     /**
      * Register an <code>IMediator</code> instance with the <code>View</code>.
      *
@@ -1057,7 +1057,7 @@ declare class View implements IView {
      * @constant
      * @protected
      */
-    private static SINGLETON_MSG;
+    private static readonly SINGLETON_MSG;
     /**
      * Singleton instance local reference.
      *
@@ -1194,7 +1194,7 @@ declare class Notifier implements INotifier {
      * @param type
      * 		The type of the notification.
      */
-    sendNotification(name: string, body?: any, type?: string): Promise<void>;
+    sendNotification<ResultType = any>(name: string, body?: any, type?: string): Promise<Map<string, ResultType>>;
 }
 
 /**
@@ -1279,7 +1279,7 @@ declare class Observer implements IObserver {
      * 		The <code>INotification</code> to pass to the interested object's notification
      * 		method.
      */
-    notifyObserver(notification: INotification): Promise<void>;
+    notifyObserver<ResultType = any>(notification: INotification): Promise<ResultType>;
     /**
      * Compare an object to the notification context.
      *
@@ -1613,7 +1613,7 @@ declare class Facade implements IFacade {
      * 		The <code>INotification</code> to have the <code>IView</code> notify
      *		<code>IObserver</code>s	of.
      */
-    notifyObservers(notification: INotification): Promise<void>;
+    notifyObservers<ResultType = any>(notification: INotification): Promise<Map<string, ResultType>>;
     /**
      * Create and send an <code>INotification</code>.
      *
@@ -1628,13 +1628,13 @@ declare class Facade implements IFacade {
      * @param type
      *		The type of the notification to send.
      */
-    sendNotification(name: string, body?: any, type?: string): Promise<void>;
+    sendNotification<ResultType = any>(name: string, body?: any, type?: string): Promise<Map<string, ResultType>>;
     dispose(): Promise<void>;
     /**
      * @constant
      * @protected
      */
-    private static SINGLETON_MSG;
+    private static readonly SINGLETON_MSG;
     /**
      * The singleton <code>Facade</code> instance.
      *
@@ -1718,7 +1718,7 @@ declare class Mediator<ViewType = unknown> extends Notifier implements IMediator
      * @param notification
      * 		The notification instance to be handled.
      */
-    handleNotification(notification: INotification): Promise<void>;
+    handleNotification<ResultType = any>(notification: INotification): Promise<ResultType>;
     /**
      * Called by the View when the Mediator is registered. This method has to be overridden
      * by the subclass to know when the instance is registered.
@@ -1734,7 +1734,7 @@ declare class Mediator<ViewType = unknown> extends Notifier implements IMediator
      *
      * @constant
      */
-    static NAME: string;
+    static readonly NAME: string;
 }
 
 /**

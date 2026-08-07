@@ -58,7 +58,7 @@ export interface IView
 	 * @param notification
 	 * 		The <code>INotification</code> to notify <code>IObserver</code>s of.
 	 */
-	notifyObservers( notification:INotification ):void;
+	notifyObservers<ResultType = any>( notification:INotification ): Promise<Map<string, ResultType>>;
 
 	/**
 	 * Register an <code>IMediator</code> instance with the <code>View</code>.

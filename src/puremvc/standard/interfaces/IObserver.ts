@@ -52,7 +52,7 @@ export interface IObserver
 	 * 		The <code>INotification</code> to pass to the interested object's notification
 	 * 		method.
 	 */
-	notifyObserver( notification:INotification ): Promise<void>;
+	notifyObserver<ResultType = any>( notification:INotification ): Promise<ResultType>;
 	
 	/**
 	 * Compare an object to the notification context.

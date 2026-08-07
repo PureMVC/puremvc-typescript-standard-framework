@@ -31,5 +31,5 @@ export interface INotifier
 	 * @param type
 	 * 		The type of the notification (optional).
 	 */
-	sendNotification( name:string, body?:any, type?:string ): Promise<void>;
+	sendNotification<ResultType = any>( name:string, body?:any, type?:string ): Promise<Map<string, ResultType>>;
 }

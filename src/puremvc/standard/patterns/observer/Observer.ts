@@ -107,9 +107,11 @@ export class Observer
 	 * 		The <code>INotification</code> to pass to the interested object's notification
 	 * 		method.
 	 */
-	public async notifyObserver( notification:INotification ): Promise<void>
+	public async notifyObserver<ResultType = any>( notification:INotification ): Promise<ResultType>
 	{
-		await this.getNotifyMethod().call( this.getNotifyContext(), notification );
+		return await this.getNotifyMethod().call(
+			this.getNotifyContext(), notification
+		);
 	}
 
 	/**

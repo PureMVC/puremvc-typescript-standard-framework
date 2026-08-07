@@ -40,7 +40,7 @@ export class Controller
 	 *
 	 * @protected
 	 */		
-	#commandMap:Map<string, CommandConstructor>;
+	readonly #commandMap:Map<string, CommandConstructor>;
 
 	/**
 	/**
@@ -56,7 +56,7 @@ export class Controller
 	constructor()
 	{
 		if (Controller.instance)
-			throw Error( Controller.SINGLETON_MSG );
+			throw new Error( Controller.SINGLETON_MSG );
 
 		Controller.instance = this;
 
@@ -197,7 +197,7 @@ export class Controller
 	 * @protected
 	 * @constant
 	 */
-	private static SINGLETON_MSG:string = "Controller singleton already constructed!";
+	private static readonly SINGLETON_MSG:string = "Controller singleton already constructed!";
 	
 	/**
 	 * <code>Controller</code> singleton Factory method.

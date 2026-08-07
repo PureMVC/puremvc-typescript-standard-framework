@@ -25,7 +25,7 @@ export class Model
 	 *
 	 * @protected
 	 */
-	#proxyMap:Map<string, IProxy>;
+	readonly #proxyMap:Map<string, IProxy>;
 
 	/**
 	 * This <code>IModel</code> implementation is a singleton, so you should not call the
@@ -38,7 +38,7 @@ export class Model
 	constructor()
 	{
 		if (Model.instance)
-			throw Error( Model.SINGLETON_MSG );
+			throw new Error( Model.SINGLETON_MSG );
 
 		Model.instance = this;
 
@@ -142,7 +142,7 @@ export class Model
 	 * @constant
 	 * @protected
 	 */
-	private static SINGLETON_MSG:string = "Model singleton already constructed!";
+	private static readonly SINGLETON_MSG:string = "Model singleton already constructed!";
 
 	/**
 	 * singleton instance local reference.

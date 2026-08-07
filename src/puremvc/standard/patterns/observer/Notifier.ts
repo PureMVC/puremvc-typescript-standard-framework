@@ -55,7 +55,7 @@ export class Notifier
 	 * @param type
 	 * 		The type of the notification.
 	 */
-	public async sendNotification(name:string, body?:any, type?:string): Promise<void>
+	public async sendNotification<ResultType = any>(name:string, body?:any, type?:string): Promise<Map<string, ResultType>>
 	{
 		return this.facade.sendNotification( name, body, type );
 	}

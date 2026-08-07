@@ -61,7 +61,7 @@ export class Facade
 	constructor()
 	{
 		if (Facade.instance)
-			throw Error( Facade.SINGLETON_MSG );
+			throw new Error( Facade.SINGLETON_MSG );
 
 		Facade.instance = this;
 		this.initializeFacade();
@@ -333,10 +333,12 @@ export class Facade
 	 * 		The <code>INotification</code> to have the <code>IView</code> notify
 	 *		<code>IObserver</code>s	of.
 	 */
-	public async notifyObservers (notification:INotification): Promise<void>
+	public async notifyObservers<ResultType = any>(notification:INotification): Promise<Map<string, ResultType>>
 	{
-		if( this.#view )
-			this.#view.notifyObservers( notification );
+		if (this.#view)
+			return this.#view.notifyObservers<ResultType>( notification );
+
+		return undefined;
 	}
 
 	/**
@@ -353,9 +355,9 @@ export class Facade
 	 * @param type
 	 *		The type of the notification to send.
 	 */
-	public async sendNotification( name:string, body?:any, type?:string ): Promise<void>
+	public async sendNotification<ResultType = any>( name:string, body?:any, type?:string ): Promise<Map<string, ResultType>>
 	{
-		return this.notifyObservers( new Notification( name, body, type ) );
+		return this.notifyObservers<ResultType>( new Notification( name, body, type ) );
 	}
 
 	public async dispose(): Promise<void>
@@ -371,7 +373,7 @@ export class Facade
 	 * @constant
 	 * @protected
 	 */
-	private static SINGLETON_MSG:string = "Facade singleton already constructed!";
+	private static readonly SINGLETON_MSG:string = "Facade singleton already constructed!";
 
 	/**
 	 * The singleton <code>Facade</code> instance.

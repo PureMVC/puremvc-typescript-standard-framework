@@ -94,7 +94,7 @@ class Observer {
      * 		method.
      */
     async notifyObserver(notification) {
-        await this.getNotifyMethod().call(this.getNotifyContext(), notification);
+        return await this.getNotifyMethod().call(this.getNotifyContext(), notification);
     }
     /**
      * Compare an object to the notification context.
@@ -151,7 +151,7 @@ class View {
      */
     constructor() {
         if (View.instance)
-            throw Error(View.SINGLETON_MSG);
+            throw new Error(View.SINGLETON_MSG);
         View.instance = this;
         this.#mediatorMap = new Map();
         this.#observerMap = new Map();
@@ -164,6 +164,7 @@ class View {
      * singleton instance in a subclass without overriding the constructor.
      */
     initializeView() {
+        // Overridden in mediator.
     }
     /**
      * Register an <code>IObserver</code> to be notified of <code>INotifications</code> with a
@@ -230,9 +231,17 @@ class View {
         const observers = this.#observerMap.get(notificationName);
         if (!observers)
             return;
+        const results = new Map();
         for (const observer of observers) {
-            await observer.notifyObserver(notification);
+            const result = await observer.notifyObserver(notification);
+            if (result) {
+                if (observer instanceof Observer) {
+                    if ("getMediatorName" in observer.context)
+                        results.set(observer.context.getMediatorName(), result);
+                }
+            }
         }
+        return results;
     }
     /**
      * Register an <code>IMediator</code> instance with the <code>View</code>.
@@ -398,7 +407,7 @@ class Controller {
      */
     constructor() {
         if (Controller.instance)
-            throw Error(Controller.SINGLETON_MSG);
+            throw new Error(Controller.SINGLETON_MSG);
         Controller.instance = this;
         this.#commandMap = new Map();
         this.initializeController();
@@ -562,7 +571,7 @@ class Model {
      */
     constructor() {
         if (Model.instance)
-            throw Error(Model.SINGLETON_MSG);
+            throw new Error(Model.SINGLETON_MSG);
         Model.instance = this;
         this.#proxyMap = new Map();
         this.initializeModel();
@@ -831,7 +840,7 @@ class Facade {
         */
     constructor() {
         if (Facade.instance)
-            throw Error(Facade.SINGLETON_MSG);
+            throw new Error(Facade.SINGLETON_MSG);
         Facade.instance = this;
         this.initializeFacade();
     }
@@ -1073,7 +1082,8 @@ class Facade {
      */
     async notifyObservers(notification) {
         if (this.#view)
-            this.#view.notifyObservers(notification);
+            return this.#view.notifyObservers(notification);
+        return undefined;
     }
     /**
      * Create and send an <code>INotification</code>.
@@ -1324,7 +1334,7 @@ class Mediator extends Notifier {
      */
     constructor(mediatorName, viewComponent) {
         super();
-        this.#mediatorName = (mediatorName != null) ? mediatorName : Mediator.NAME;
+        this.#mediatorName = mediatorName ?? Mediator.NAME;
         this.#viewComponent = viewComponent;
     }
     /**
@@ -1388,6 +1398,7 @@ class Mediator extends Notifier {
      * 		The notification instance to be handled.
      */
     async handleNotification(notification) {
+        return undefined;
     }
     /**
      * Called by the View when the Mediator is registered. This method has to be overridden

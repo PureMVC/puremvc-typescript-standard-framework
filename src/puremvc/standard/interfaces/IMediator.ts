@@ -88,7 +88,7 @@ export interface IMediator<ViewType = unknown>
 	 * @param notification
 	 * 		The notification instance to be handled.
 	 */ 
-	handleNotification( notification:INotification ): Promise<void>;
+	handleNotification<ResultType = any>( notification:INotification ): Promise<ResultType>;
 	
 	/**
 	 * Called by the View when the Mediator is registered. This method has to be overridden
